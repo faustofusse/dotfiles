@@ -3460,7 +3460,7 @@
         "contextWindow": 32000
       }
     ],
-    "checkedAt": 1791560150363,
+    "checkedAt": 1791606976803,
     "lastModified": 1791549733000,
     "etag": "W/\"84be4c58929c816d7869ae822c0a9cc8\""
   },
@@ -4711,7 +4711,7 @@
         "type": "chat"
       }
     ],
-    "checkedAt": 1791560150368,
+    "checkedAt": 1791606976666,
     "lastModified": 1791549736000,
     "etag": "W/\"634a55fb553c1d2d83305159b8bfd5cc\""
   },
@@ -11751,7 +11751,7 @@
         "type": "chat"
       }
     ],
-    "checkedAt": 1791560150364,
+    "checkedAt": 1791606976686,
     "lastModified": 1791463452000,
     "etag": "W/\"aeb01130ecfe86c27a3a141af60eea43\""
   },
@@ -11776,7 +11776,7 @@
         "contextWindow": 64000
       }
     ],
-    "checkedAt": 1791561604709,
+    "checkedAt": 1791606976812,
     "lastModified": 1790859129000,
     "etag": "W/\"47640c642eb6644d668905b81fb24ac1\""
   }
