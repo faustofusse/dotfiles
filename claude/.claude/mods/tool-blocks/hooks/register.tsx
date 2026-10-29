@@ -34,16 +34,51 @@ const groupParts = (calls: ReadonlyArray<ToolGroupCall>, isActive: boolean): Pie
 // step lighter than a dark terminal background: change it to taste.
 const BG = '#262c38'
 
+// Theme colours for a tool's name: green once it succeeded, red when it
+// failed, yellow when an abort cut it; while it runs, the default colour.
+const statusColor = (p: { isRunning: boolean; isErrored: boolean; isInterrupted: boolean }) =>
+  p.isInterrupted ? 'warning' : p.isErrored ? 'error' : p.isRunning ? undefined : 'success'
+
+const KEEP_ENGINE_ROW = new Set(['Agent', 'Task'])
+
+// The one argument worth showing in `Tool(arg)`, as Claude Code's header does.
+const ARG_KEYS = ['command', 'file_path', 'notebook_path', 'path', 'pattern', 'url', 'query', 'skill', 'description', 'prompt']
+const MAX_ARG = 120
+const summary = (input: unknown): string => {
+  if (input === null || typeof input !== 'object') return ''
+  const rec = input as Record<string, unknown>
+  const v = ARG_KEYS.map(k => rec[k]).find(x => typeof x === 'string' && x !== '')
+    ?? Object.values(rec).find(x => typeof x === 'string')
+  if (typeof v !== 'string') return ''
+  const flat = v.replace(/\s+/g, ' ').trim()
+  return flat.length > MAX_ARG ? `${flat.slice(0, MAX_ARG - 1)}…` : flat
+}
+
 // The theme's own colour for the person's prompt row, so the padding added
 // around it matches the bar Claude Code already draws.
 const USER_BG = 'userMessageBackground'
 
 export const register: Register = on => {
-  // A row opens with a blank line so a reply ends visibly before it. No bottom
-  // padding here: the output is a ToolResult drawn right under the row.
+  // A tool's header row (`Bash(git log -3)`), drawn here to leave out Claude
+  // Code's circle and to colour the name by status. The output below stays
+  // Claude Code's own ToolResult. Agent rows keep Claude Code's drawing: they
+  // carry a subagent's live progress, which a header line would drop.
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
-    const { Box } = $.ui.resolve(e)
-    return <Box marginTop={1} backgroundColor={BG}>{await next(e)}</Box>
+    const { Box, Text } = $.ui.resolve(e)
+    const p = e.props
+    if (KEEP_ENGINE_ROW.has(p.tool)) {
+      return <Box marginTop={1} backgroundColor={BG}>{await next(e)}</Box>
+    }
+    const arg = summary(p.input)
+    return (
+      <Box marginTop={1} paddingTop={1} paddingX={2} backgroundColor={BG}>
+        <Text wrap="truncate-end">
+          <Text bold color={statusColor(p)}>{p.tool}</Text>
+          {arg !== '' ? `(${arg})` : ''}
+          {p.isInterrupted ? ' · interrupted' : ''}
+        </Text>
+      </Box>
+    )
   })
 
   // The output closes the call's block, so the padding line goes under it.
@@ -65,6 +100,19 @@ export const register: Register = on => {
             p.bold ? <Text bold>{p.text}</Text> : p.text)}
           {e.props.isActive ? '…' : ' (ctrl+o to expand)'}
         </Text>
+      </Box>
+    )
+  })
+
+  // A reply's text, drawn with the same Markdown renderer as Claude Code's
+  // and without its opening circle. Past Markdown's 10000-character bound,
+  // Claude Code draws it.
+  on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
+    if (e.props.text.length > 10000) return next(e)
+    const { Box, Markdown } = $.ui.resolve(e)
+    return (
+      <Box marginTop={1} paddingLeft={2}>
+        <Markdown text={e.props.text} />
       </Box>
     )
   })

@@ -30,3 +30,26 @@ for (const surface of ['terminal', 'desktop'] as const) {
     await ui.unmount()
   })
 }
+
+const call = (over: object) => ({
+  component: 'ToolUse', requestId: 'toolu_2',
+  props: { tool_use_id: 'toolu_2', tool: 'Bash', input: { command: 'git log -3' }, isRunning: false, isErrored: false, isInterrupted: false, ...over },
+} as const)
+
+for (const surface of ['terminal', 'desktop'] as const) {
+  test(`the tool name is green when done, red when failed, on ${surface}`, async $ => {
+    let ui = await $.ui.mount({ plugin: 'tool-blocks', surface, ...call({}) })
+    expect((await ui.find({ type: 'Text', text: /^Bash$/ }))?.props).toMatchObject({ color: 'success', bold: true })
+    await ui.unmount()
+    ui = await $.ui.mount({ plugin: 'tool-blocks', surface, ...call({ isErrored: true }) })
+    expect((await ui.find({ type: 'Text', text: /^Bash$/ }))?.props).toMatchObject({ color: 'error' })
+    await ui.unmount()
+  })
+
+  test(`a reply is drawn as markdown with no circle on ${surface}`, async $ => {
+    const ui = await $.ui.mount({ plugin: 'tool-blocks', surface, component: 'AssistantMessage', requestId: 'm1',
+      props: { text: 'Hola **mundo**', isFirstOfReply: true } })
+    expect(await ui.find({ type: 'Markdown' })).toBeDefined()
+    await ui.unmount()
+  })
+}
