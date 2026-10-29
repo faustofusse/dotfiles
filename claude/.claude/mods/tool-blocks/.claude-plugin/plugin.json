@@ -1,0 +1,5 @@
+{
+  "name": "tool-blocks",
+  "version": "0.1.0",
+  "description": "Puts tool calls on a shaded block, apart from replies, and pads the person's prompts"
+}
