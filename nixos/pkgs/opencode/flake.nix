@@ -13,23 +13,23 @@
           platform = {
             aarch64-darwin = {
               name = "darwin-arm64";
-              hash = "sha256-NzzzZnODbyzohHKVoLss0kR9A8dptE2EGFkWvUcbQnQ=";
+              hash = "sha256-Tgk8rikxdzw1SJbZjn2gz6NgfBEK6vJVugf5wtIjghk=";
             };
             x86_64-darwin = {
               name = "darwin-x64";
-              hash = "sha256-a2F9p1tXc4NvzcckfX6ivTmuyUKli4mgQbr7PU0qjCM=";
+              hash = "sha256-K+m3Zx+UqWNrhf8x/PzmE/GXxSBOyQKRmC1pIBDQcv0=";
             };
             x86_64-linux = {
               name = "linux-x64";
-              hash = "sha256-q3AVzYET4BGkYfMKDCt32CmaFE/2iMti6T6IAoNdcog=";
+              hash = "sha256-G3DOSojifDZDwrthx1ff4XO042KZJs6AjUXzd02Hgm4=";
             };
             aarch64-linux = {
               name = "linux-arm64";
-              hash = "sha256-htOvr06HhPmtqxib4qMVwSsn7ECgS3De++cFlcPMfGU=";
+              hash = "sha256-ge3K4HjzY1bN489X0MxmJ4lrGNG930cxfLAlxW/P/ZM=";
             };
           }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-          version = "1.18.23";
+          version = "2.2.4";
 
           src = fetchurl {
             url = if isDarwin

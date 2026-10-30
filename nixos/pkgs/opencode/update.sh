@@ -12,9 +12,18 @@ for cmd in curl jq nix-prefetch-url; do
     fi
 done
 
-echo "==> Fetching latest release from GitHub..."
-LATEST_JSON=$(curl -sL "https://api.github.com/repos/$REPO/releases/latest")
-LATEST_VERSION=$(echo "$LATEST_JSON" | jq -r '.tag_name' | sed 's/^v//')
+# Usage: ./update.sh [version]  (defaults to the highest vX.Y.Z release;
+# GitHub's "latest" marker stays on the 1.x line, so we don't rely on it)
+if [[ $# -ge 1 ]]; then
+    LATEST_VERSION="${1#v}"
+else
+    echo "==> Fetching releases from GitHub..."
+    LATEST_VERSION=$(curl -sL "https://api.github.com/repos/$REPO/releases?per_page=50" \
+        | jq -r '.[] | select(.draft == false and .prerelease == false) | .tag_name' \
+        | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+        | sed 's/^v//' \
+        | sort -V | tail -n1)
+fi
 
 if [[ -z "$LATEST_VERSION" || "$LATEST_VERSION" == "null" ]]; then
     echo "ERROR: Could not determine latest version." >&2
