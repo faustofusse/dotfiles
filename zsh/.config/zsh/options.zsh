@@ -10,3 +10,6 @@ export HISTFILE="$HOME/.history"
 export HISTSIZE=2000
 export HISTORY_IGNORE="(mv*|cp*|mkdir*|ls*|lf*|cd*|clear|exit|rm*|v*|mpv*)"
 export EDITOR="nvim"
+
+# claude code mods
+export CLAUDE_CODE_PLUGIN_DIRS="$HOME/.claude/mods/tool-blocks"
