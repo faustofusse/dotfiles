@@ -22,3 +22,7 @@ herdr/.config/herdr/release-notes.json
 # claude mods: types and tsconfig the engine writes beside each mod
 claude/.claude/mods/*/.claude-plugin/types/
 claude/.claude/mods/*/tsconfig.json
+
+# local-only files
+bin/.local/bin/claude
+opencode/.config/opencode/service.json
