@@ -26,7 +26,7 @@ local function block_is_wide(block_id)
   return w > h
 end
 
--- Port of herdr's git-panel.sh: split a pane on top of the focused one
+-- Git panel: split a pane on top of the focused one
 -- running Neovim + Fugitive (:Git) in that pane's directory.
 rex.action{
   name     = "git_panel",

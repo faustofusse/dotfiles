@@ -1,3 +1,3 @@
 {
-  "plugin": ["./herdr-tui-session.js", "./interrupt-tui.js"]
+  "plugin": ["./interrupt-tui.js"]
 }

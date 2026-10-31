@@ -13,12 +13,6 @@ pi/.pi/agent/missions/
 pi/.pi/agent/npm/node_modules/
 pi/.pi/agent/crashes.json
 
-# herdr local runtime state
-herdr/.config/herdr/session.json
-herdr/.config/herdr/*.log
-herdr/.config/herdr/.plugins.lock
-herdr/.config/herdr/release-notes.json
-
 # claude mods: types and tsconfig the engine writes beside each mod
 claude/.claude/mods/*/.claude-plugin/types/
 claude/.claude/mods/*/tsconfig.json

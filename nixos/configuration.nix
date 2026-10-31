@@ -187,7 +187,6 @@
      svelte-language-server
      # tui
      bluetui
-     herdr
      htop
      impala
      inputs.tuify.packages.${pkgs.system}.default
