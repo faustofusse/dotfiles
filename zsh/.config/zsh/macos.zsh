@@ -13,11 +13,11 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="/opt/homebrew/bin:$PATH"
 
 # nix
-#if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
-#  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
-#else 
-#  echo 'nix script not found'
-#fi
+if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
+  . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
+else
+  echo 'nix script not found'
+fi
 
 # pnpm
 export PNPM_HOME="$HOME/Library/pnpm"
