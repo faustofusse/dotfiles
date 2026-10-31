@@ -35,9 +35,13 @@ const groupParts = (calls: ReadonlyArray<ToolGroupCall>, isActive: boolean): Pie
 const BG = '#262c38'
 
 // Theme colours for a tool's name: green once it succeeded, red when it
-// failed, yellow when an abort cut it; while it runs, the default colour.
-const statusColor = (p: { isRunning: boolean; isErrored: boolean; isInterrupted: boolean }) =>
-  p.isInterrupted ? 'warning' : p.isErrored ? 'error' : p.isRunning ? undefined : 'success'
+// failed, yellow when an abort cut it; while it streams or runs (no output
+// yet), the default colour.
+type Status = { isRunning: boolean; isErrored: boolean; isInterrupted: boolean; output?: unknown }
+const isPending = (p: Status) =>
+  p.isRunning || (p.output === undefined && !p.isErrored && !p.isInterrupted)
+const statusColor = (p: Status) =>
+  p.isInterrupted ? 'warning' : p.isErrored ? 'error' : isPending(p) ? undefined : 'success'
 
 const KEEP_ENGINE_ROW = new Set(['Agent', 'Task'])
 
@@ -66,12 +70,15 @@ export const register: Register = on => {
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
     const { Box, Text } = $.ui.resolve(e)
     const p = e.props
+    // No ToolResult is drawn until the call resolves, so while its input
+    // streams or it runs, the block's bottom padding line is drawn here.
+    const pb = isPending(p) ? 1 : 0
     if (KEEP_ENGINE_ROW.has(p.tool)) {
-      return <Box marginTop={1} backgroundColor={BG}>{await next(e)}</Box>
+      return <Box marginTop={1} paddingBottom={pb} backgroundColor={BG}>{await next(e)}</Box>
     }
     const arg = summary(p.input)
     return (
-      <Box marginTop={1} paddingTop={1} paddingX={2} backgroundColor={BG}>
+      <Box marginTop={1} paddingTop={1} paddingBottom={pb} paddingX={2} backgroundColor={BG}>
         <Text wrap="truncate-end">
           <Text bold color={statusColor(p)}>{p.tool}</Text>
           {arg !== '' ? `(${arg})` : ''}

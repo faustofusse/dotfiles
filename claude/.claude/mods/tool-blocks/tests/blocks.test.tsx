@@ -33,7 +33,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
 
 const call = (over: object) => ({
   component: 'ToolUse', requestId: 'toolu_2',
-  props: { tool_use_id: 'toolu_2', tool: 'Bash', input: { command: 'git log -3' }, isRunning: false, isErrored: false, isInterrupted: false, ...over },
+  props: { tool_use_id: 'toolu_2', tool: 'Bash', input: { command: 'git log -3' }, isRunning: false, isErrored: false, isInterrupted: false, output: { stdout: '', stderr: '' }, ...over },
 } as const)
 
 for (const surface of ['terminal', 'desktop'] as const) {
@@ -50,6 +50,22 @@ for (const surface of ['terminal', 'desktop'] as const) {
     const ui = await $.ui.mount({ plugin: 'tool-blocks', surface, component: 'AssistantMessage', requestId: 'm1',
       props: { text: 'Hola **mundo**', isFirstOfReply: true } })
     expect(await ui.find({ type: 'Markdown' })).toBeDefined()
+    await ui.unmount()
+  })
+}
+
+for (const surface of ['terminal', 'desktop'] as const) {
+  test(`a running call pads its own bottom, a finished one leaves it to the result, on ${surface}`, async $ => {
+    let ui = await $.ui.mount({ plugin: 'tool-blocks', surface, ...call({ isRunning: true, output: undefined }) })
+    expect((await ui.find({ type: 'Box' }))?.props).toMatchObject({ paddingBottom: 1 })
+    await ui.unmount()
+    // Input still streaming: not running yet, no output either.
+    ui = await $.ui.mount({ plugin: 'tool-blocks', surface, ...call({ input: {}, output: undefined }) })
+    expect((await ui.find({ type: 'Box' }))?.props).toMatchObject({ paddingBottom: 1 })
+    expect((await ui.find({ type: 'Text', text: /^Bash$/ }))?.props.color).toBeUndefined()
+    await ui.unmount()
+    ui = await $.ui.mount({ plugin: 'tool-blocks', surface, ...call({}) })
+    expect((await ui.find({ type: 'Box' }))?.props).toMatchObject({ paddingBottom: 0 })
     await ui.unmount()
   })
 }
