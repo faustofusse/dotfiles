@@ -125,7 +125,10 @@ cat > "$SCRIPT_DIR/flake.nix" <<EOF
           installPhase = ''
             runHook preInstall
             install -Dm755 opencode \$out/bin/opencode
+            # nixpkgs claude-code defaults CLAUDE_CODE_CERT_STORE=system, which fails
+            # TLS on macOS; the Claude Agent provider spawns it from the service.
             wrapProgram \$out/bin/opencode \\
+              --set-default CLAUDE_CODE_CERT_STORE bundled,system \\
               --prefix PATH : \${lib.makeBinPath (
                 [ ripgrep ]
                 ++ lib.optionals isDarwin [ sysctl ]
