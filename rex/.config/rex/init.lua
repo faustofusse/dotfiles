@@ -80,6 +80,12 @@ rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
+-- cmd+shift+h/j/k/l moves focus between panes without the prefix.
+rex.bind("cmd+shift+h", "pane.focus", { direction = "left" })
+rex.bind("cmd+shift+j", "pane.focus", { direction = "down" })
+rex.bind("cmd+shift+k", "pane.focus", { direction = "up" })
+rex.bind("cmd+shift+l", "pane.focus", { direction = "right" })
+
 -- ctrl+a then n/p cycles to the next/previous tab.
 rex.bind("ctrl+a>n", "client.tab.next")
 rex.bind("ctrl+a>p", "client.tab.previous")
