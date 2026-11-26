@@ -590,6 +590,18 @@ require("quicker").setup()
 
 --
 
+-- dbear: a local checkout (the plugin is a subfolder of the repo, so vim.pack can't install it)
+local dbear = vim.fs.normalize("~/sw/dbear")
+if vim.uv.fs_stat(dbear .. "/plugins/nvim") then
+    vim.opt.rtp:prepend(dbear .. "/plugins/nvim")
+    require("dbear").setup { bin = dbear .. "/target/debug/dbear-cli" }
+    vim.keymap.set("n", "<leader>D", "<CMD>DbearOpen<CR>", { desc = "Browse databases" })
+    vim.keymap.set("n", "<leader>fq", "<CMD>DbearFind<CR>", { desc = "Find a database table" })
+    vim.keymap.set("n", "<leader>fc", "<CMD>DbearGrep<CR>", { desc = "Find a database column" })
+end
+
+--
+
 vim.pack.add({ "https://github.com/ThePrimeagen/99" }, { confirm = false })
 local _99 = require("99")
 

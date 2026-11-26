@@ -1,0 +1,24 @@
+diff --git a/crates/plannotator-tui/src/last/fallback.rs b/crates/plannotator-tui/src/last/fallback.rs
+index 34b3b5a..51e70d7 100644
+--- a/crates/plannotator-tui/src/last/fallback.rs
++++ b/crates/plannotator-tui/src/last/fallback.rs
+@@ -148,6 +148,19 @@ fn find_claude_transcript(pid: Option<u32>, cwd: &Path, roots: &Roots) -> Result
+     let sessions_dir = roots.claude_config.join("sessions");
+     let projects_dir = roots.claude_config.join("projects");
+     let (start_pid, table) = process_context(pid);
++    // An agent's own CLAUDE_CONFIG_DIR does not reach a pane Rex or Herdr opens, so before
++    // guessing by folder, look for the process's registered session in each profile dir.
++    if pid.is_some() {
++        let profile_dirs = crate::config::Config::load().unwrap_or_default().last.claude_profile_dirs;
++        for projects in roots.claude_projects_dirs(&profile_dirs) {
++            let Some(config) = projects.parent() else { continue };
++            if let Some((path, Match::Session)) =
++                claude::find_transcript(&config.join("sessions"), &projects, cwd, &table, start_pid)
++            {
++                return Ok((path, Match::Session));
++            }
++        }
++    }
+     claude::find_transcript(&sessions_dir, &projects_dir, cwd, &table, start_pid).ok_or_else(|| {
+         anyhow::anyhow!(
+             "no Claude Code transcript for pid {start_pid} (looked in {} and {})",
