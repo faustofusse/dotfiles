@@ -1,11 +1,14 @@
 {
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "medium",
   "editorPaddingX": 1,
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "quietStartup": true,
+  "selfUpdateCommand": [
+    "/Users/fausto/.dotfiles/nixos/pkgs/pi/update.sh"
+  ],
   "enabledModels": [
     "anthropic/claude-sonnet-5",
     "anthropic/claude-opus-5-5"
@@ -20,6 +23,9 @@
   ],
   "packages": [
     "npm:@gotgenes/pi-anthropic-auth",
-    "npm:@plannotator/pi-extension"
-  ]
+    "npm:@plannotator/pi-extension@latest"
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@gotgenes/pi-anthropic-auth\",\"scope\":\"user\"}": "3.9.0"
+  }
 }

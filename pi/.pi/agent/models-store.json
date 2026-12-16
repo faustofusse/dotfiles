@@ -3494,8 +3494,8 @@
   "opencode-go": {
     "models": [
       {
-        "id": "beam-free",
-        "name": "Beam Free",
+        "id": "beam-contributor",
+        "name": "Beam Contributor",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -3513,7 +3513,6 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -3562,7 +3561,8 @@
         },
         "compat": {
           "forceAdaptiveThinking": true,
-          "supportsTemperature": false
+          "supportsTemperature": false,
+          "supportsMidConvoEffort": true
         },
         "inputLimits": {
           "images": {
@@ -3578,7 +3578,7 @@
       },
       {
         "id": "deepseek-v4-pro",
-        "name": "DeepSeek V4 Pro (New)",
+        "name": "DeepSeek V4 Pro",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -3596,7 +3596,6 @@
         "maxTokens": 384000,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens",
           "requiresReasoningContentOnAssistantMessages": true,
@@ -3613,7 +3612,7 @@
       },
       {
         "id": "deepseek-v4.1-flash",
-        "name": "DeepSeek V4.1 Flash",
+        "name": "DeepSeek V4.1 Flash 1214",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -3641,7 +3640,6 @@
         },
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens",
           "requiresReasoningContentOnAssistantMessages": true,
@@ -3671,9 +3669,9 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
           "cacheWrite": 0
         },
         "contextWindow": 1048576,
@@ -3700,41 +3698,6 @@
         "type": "chat"
       },
       {
-        "id": "glm-5.2",
-        "name": "GLM-5.2",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 1.4,
-          "output": 4.4,
-          "cacheRead": 0.26,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1000000,
-        "maxTokens": 131072,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "minimal": null,
-          "low": null,
-          "medium": null,
-          "high": "high",
-          "xhigh": null,
-          "max": "max"
-        },
-        "type": "chat"
-      },
-      {
         "id": "glm-5.3",
         "name": "GLM-5.3",
         "api": "openai-completions",
@@ -3754,7 +3717,6 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -3790,7 +3752,51 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "glm-5.4",
+        "name": "GLM-5.4",
+        "api": "openai-completions",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStore": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -3976,49 +3982,15 @@
         "type": "chat"
       },
       {
-        "id": "hy3",
-        "name": "Hy3",
+        "id": "hy4",
+        "name": "Hy4",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
         "reasoning": true,
         "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0.14,
-          "output": 0.58,
-          "cacheRead": 0.035,
-          "cacheWrite": 0
-        },
-        "contextWindow": 256000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "thinkingLevelMap": {
-          "off": "none",
-          "minimal": null,
-          "low": "low",
-          "medium": null,
-          "high": "high",
-          "xhigh": null,
-          "max": null
-        },
-        "type": "chat"
-      },
-      {
-        "id": "hy4-preview",
-        "name": "Hy4 preview",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
+          "text",
+          "image"
         ],
         "cost": {
           "input": 0.834,
@@ -4026,11 +3998,10 @@
           "cacheRead": 0.042,
           "cacheWrite": 0
         },
-        "contextWindow": 1024000,
-        "maxTokens": 64000,
+        "contextWindow": 1048576,
+        "maxTokens": 65536,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -4042,6 +4013,61 @@
           "high": "high",
           "xhigh": null,
           "max": null
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "hy4-flash",
+        "name": "Hy4 flash",
+        "api": "openai-completions",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.07,
+          "output": 0.281,
+          "cacheRead": 0.003,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 65536,
+        "compat": {
+          "supportsStore": false,
+          "supportsStrictMode": true,
+          "maxTokensField": "max_tokens"
+        },
+        "thinkingLevelMap": {
+          "off": "none",
+          "minimal": null,
+          "low": null,
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": null
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
         },
         "type": "chat"
       },
@@ -4065,46 +4091,8 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
-        },
-        "type": "chat"
-      },
-      {
-        "id": "kimi-k2.7-code",
-        "name": "Kimi K2.7 Code",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 0.95,
-          "output": 4,
-          "cacheRead": 0.19,
-          "cacheWrite": 0
-        },
-        "contextWindow": 262144,
-        "maxTokens": 262144,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "inputLimits": {
-          "images": {
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
         },
         "type": "chat"
       },
@@ -4126,10 +4114,9 @@
           "cacheWrite": 3
         },
         "contextWindow": 1048576,
-        "maxTokens": 131072,
+        "maxTokens": 1048576,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens",
           "supportsMidConvoSystemMessages": true,
@@ -4174,10 +4161,9 @@
           "cacheWrite": 2
         },
         "contextWindow": 1048576,
-        "maxTokens": 131072,
+        "maxTokens": 1048576,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens",
           "supportsMidConvoSystemMessages": true,
@@ -4205,34 +4191,8 @@
         "type": "chat"
       },
       {
-        "id": "longcat-2.0",
-        "name": "LongCat-2.0",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0.3,
-          "output": 1.2,
-          "cacheRead": 0.006,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1000000,
-        "maxTokens": 131072,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
-        },
-        "type": "chat"
-      },
-      {
-        "id": "mimo-v2.5",
-        "name": "MiMo V2.5",
+        "id": "longcat-2.5",
+        "name": "LongCat-2.5",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -4242,16 +4202,15 @@
           "image"
         ],
         "cost": {
-          "input": 0.14,
-          "output": 0.28,
-          "cacheRead": 0.0028,
+          "input": 0.3,
+          "output": 1.2,
+          "cacheRead": 0.006,
           "cacheWrite": 0
         },
         "contextWindow": 1000000,
-        "maxTokens": 128000,
+        "maxTokens": 262144,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -4264,32 +4223,6 @@
               "jpegQuality": 80
             }
           }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "mimo-v2.5-pro",
-        "name": "MiMo V2.5 Pro",
-        "api": "openai-completions",
-        "provider": "opencode-go",
-        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
-        "reasoning": true,
-        "input": [
-          "text"
-        ],
-        "cost": {
-          "input": 0.435,
-          "output": 0.87,
-          "cacheRead": 0.003625,
-          "cacheWrite": 0
-        },
-        "contextWindow": 1048576,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStore": false,
-          "supportsDeveloperRole": false,
-          "supportsStrictMode": true,
-          "maxTokensField": "max_tokens"
         },
         "type": "chat"
       },
@@ -4314,7 +4247,6 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -4351,7 +4283,6 @@
         "maxTokens": 131072,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -4425,16 +4356,89 @@
           "cacheWrite": 0
         },
         "contextWindow": 1000000,
-        "maxTokens": 512000,
+        "maxTokens": 524288,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
         "thinkingLevelMap": {
           "off": null,
           "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "minimax-m4",
+        "name": "MiniMax M4",
+        "api": "anthropic-messages",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/anthropic",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.8,
+          "output": 3.1,
+          "cacheRead": 0.05,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 262144,
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "muse-ember-1.1-free",
+        "name": "Muse Ember 1.1 Free",
+        "api": "openai-responses",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 270000,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": "minimal",
           "low": "low",
           "medium": "medium",
           "high": "high",
@@ -4645,8 +4649,39 @@
         "type": "chat"
       },
       {
-        "id": "step-5-preview",
-        "name": "Step 5 Preview",
+        "id": "qwen4-max",
+        "name": "Qwen4 Max",
+        "api": "anthropic-messages",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/anthropic",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.5,
+          "output": 4.5,
+          "cacheRead": 0.075,
+          "cacheWrite": 1.875
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 262144,
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "step-5",
+        "name": "Step 5",
         "api": "openai-completions",
         "provider": "opencode-go",
         "baseUrl": "https://opencode.ai/inference/go/openai/v1",
@@ -4665,7 +4700,6 @@
         "maxTokens": 65536,
         "compat": {
           "supportsStore": false,
-          "supportsDeveloperRole": false,
           "supportsStrictMode": true,
           "maxTokensField": "max_tokens"
         },
@@ -4675,8 +4709,8 @@
           "low": "low",
           "medium": "medium",
           "high": "high",
-          "xhigh": null,
-          "max": null
+          "xhigh": "xhigh",
+          "max": "max"
         },
         "inputLimits": {
           "images": {
@@ -4689,11 +4723,132 @@
           }
         },
         "type": "chat"
+      },
+      {
+        "id": "subq-savant-1.4-free",
+        "name": "SubQ Savant 1.4 Free",
+        "api": "openai-responses",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/openai/v1",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 4194304,
+        "maxTokens": 4194304,
+        "compat": {
+          "sessionAffinityFormat": "openai-nosession"
+        },
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": null,
+          "high": "high",
+          "xhigh": null,
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "type": "classifier",
+        "id": "gemini-decision-1",
+        "name": "Gemini Decision 1",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 262144,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "gpt-6-luna-decision",
+        "name": "GPT-6 Luna Decision",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.1,
+          "output": 0,
+          "cacheRead": 0.01,
+          "cacheWrite": 0.125,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 0.2,
+              "output": 0,
+              "cacheRead": 0.02,
+              "cacheWrite": 0.25
+            }
+          ]
+        },
+        "contextWindow": 922000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
+      },
+      {
+        "type": "classifier",
+        "id": "jev-1.14",
+        "name": "Jev 1.14",
+        "api": "typesafe-system-one",
+        "provider": "opencode-go",
+        "baseUrl": "https://opencode.ai/inference/go/systemone/v1",
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.042,
+          "output": 0,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        },
+        "contextWindow": 64000,
+        "compat": {
+          "imageInput": "state-image-urls",
+          "sendImageOptInHeader": false
+        }
       }
     ],
-    "lastModified": 1793193885000,
-    "etag": "W/\"2a97586719f0fc413c838181323179be\"",
-    "checkedAt": 1793478491730
+    "lastModified": 1797333962000,
+    "etag": "W/\"2010f92003fcc35abf923c6e88ca0f10\"",
+    "checkedAt": 1797380493681
   },
   "amazon-bedrock": {
     "models": [
@@ -4712,7 +4867,7 @@
           "input": 0.33,
           "output": 2.75,
           "cacheRead": 0.0825,
-          "cacheWrite": 0.33
+          "cacheWrite": 0
         },
         "contextWindow": 1000000,
         "maxTokens": 65535,
@@ -4744,7 +4899,7 @@
           "input": 0.06,
           "output": 0.24,
           "cacheRead": 0.015,
-          "cacheWrite": 0.06
+          "cacheWrite": 0
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
@@ -4775,7 +4930,7 @@
           "input": 0.035,
           "output": 0.14,
           "cacheRead": 0.00875,
-          "cacheWrite": 0.035
+          "cacheWrite": 0
         },
         "contextWindow": 128000,
         "maxTokens": 10000,
@@ -4796,7 +4951,7 @@
           "input": 0.8,
           "output": 3.2,
           "cacheRead": 0.2,
-          "cacheWrite": 0.8
+          "cacheWrite": 0
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
@@ -4825,10 +4980,10 @@
           "image"
         ],
         "cost": {
-          "input": 10,
-          "output": 50,
-          "cacheRead": 1,
-          "cacheWrite": 12.5
+          "input": 11,
+          "output": 55,
+          "cacheRead": 1.1,
+          "cacheWrite": 13.75
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -4836,9 +4991,9 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -4865,10 +5020,10 @@
           "image"
         ],
         "cost": {
-          "input": 10,
-          "output": 50,
-          "cacheRead": 0.25,
-          "cacheWrite": 12.5
+          "input": 11,
+          "output": 55,
+          "cacheRead": 0.275,
+          "cacheWrite": 13.75
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -4876,9 +5031,49 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "anthropic.claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8.8,
+          "output": 44,
+          "cacheRead": 0.22,
+          "cacheWrite": 11
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -4905,10 +5100,10 @@
           "image"
         ],
         "cost": {
-          "input": 1,
-          "output": 5,
-          "cacheRead": 0.1,
-          "cacheWrite": 1.25
+          "input": 1.1,
+          "output": 5.5,
+          "cacheRead": 0.11,
+          "cacheWrite": 1.375
         },
         "contextWindow": 200000,
         "maxTokens": 64000,
@@ -4940,17 +5135,17 @@
           "image"
         ],
         "cost": {
-          "input": 0.1,
-          "output": 0.5,
-          "cacheRead": 0.01,
-          "cacheWrite": 0.125,
+          "input": 0.11,
+          "output": 0.55,
+          "cacheRead": 0.011,
+          "cacheWrite": 0.1375,
           "tiers": [
             {
               "inputTokensAbove": 100000,
-              "input": 0.5,
-              "output": 2.5,
-              "cacheRead": 0.05,
-              "cacheWrite": 0.625
+              "input": 0.55,
+              "output": 2.75,
+              "cacheRead": 0.055,
+              "cacheWrite": 0.6875
             }
           ]
         },
@@ -5020,10 +5215,10 @@
           "image"
         ],
         "cost": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
+          "input": 5.5,
+          "output": 27.5,
+          "cacheRead": 0.55,
+          "cacheWrite": 6.875
         },
         "contextWindow": 200000,
         "maxTokens": 64000,
@@ -5093,10 +5288,10 @@
           "image"
         ],
         "cost": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
+          "input": 5.5,
+          "output": 27.5,
+          "cacheRead": 0.55,
+          "cacheWrite": 6.875
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -5132,10 +5327,10 @@
           "image"
         ],
         "cost": {
-          "input": 5,
-          "output": 25,
-          "cacheRead": 0.5,
-          "cacheWrite": 6.25
+          "input": 5.5,
+          "output": 27.5,
+          "cacheRead": 0.55,
+          "cacheWrite": 6.875
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -5171,10 +5366,10 @@
           "image"
         ],
         "cost": {
-          "input": 4,
-          "output": 20,
-          "cacheRead": 0.2,
-          "cacheWrite": 5
+          "input": 4.4,
+          "output": 22,
+          "cacheRead": 0.22,
+          "cacheWrite": 5.5
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -5183,7 +5378,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -5210,10 +5406,10 @@
           "image"
         ],
         "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
+          "input": 3.3,
+          "output": 16.5,
+          "cacheRead": 0.33,
+          "cacheWrite": 4.125
         },
         "contextWindow": 200000,
         "maxTokens": 64000,
@@ -5283,10 +5479,10 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.2,
-          "cacheWrite": 2.5
+          "input": 2.2,
+          "output": 11,
+          "cacheRead": 0.22,
+          "cacheWrite": 2.75
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -5322,10 +5518,10 @@
           "image"
         ],
         "cost": {
-          "input": 2,
-          "output": 10,
-          "cacheRead": 0.1,
-          "cacheWrite": 2.5
+          "input": 2.2,
+          "output": 11,
+          "cacheRead": 0.11,
+          "cacheWrite": 2.75
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
@@ -5334,7 +5530,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -5420,38 +5617,6 @@
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "apac.anthropic.claude-sonnet-4-20250514-v1:0",
-        "name": "Claude Sonnet 4 (APAC)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -5727,7 +5892,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -5878,7 +6044,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -5912,6 +6079,94 @@
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "ca.anthropic.claude-haiku-5-5",
+        "name": "Claude Haiku 5.5 (Canada)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 0.11,
+          "output": 0.55,
+          "cacheRead": 0.011,
+          "cacheWrite": 0.1375,
+          "tiers": [
+            {
+              "inputTokensAbove": 100000,
+              "input": 0.55,
+              "output": 2.75,
+              "cacheRead": 0.055,
+              "cacheWrite": 0.6875
+            }
+          ]
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "ca.anthropic.claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5 (Canada)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2.2,
+          "output": 11,
+          "cacheRead": 0.11,
+          "cacheWrite": 2.75
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
+        },
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -6074,46 +6329,6 @@
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "eu.anthropic.claude-fable-5",
-        "name": "Claude Fable 5 (EU)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.eu-central-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 11,
-          "output": 55,
-          "cacheRead": 1.1,
-          "cacheWrite": 13.75
-        },
-        "contextWindow": 1000000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStrictMode": true
-        },
-        "thinkingLevelMap": {
-          "off": null,
-          "xhigh": "xhigh",
-          "max": "max"
-        },
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -6424,40 +6639,9 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "eu.anthropic.claude-sonnet-4-20250514-v1:0",
-        "name": "Claude Sonnet 4 (EU)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.eu-central-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -6607,7 +6791,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -6655,6 +6840,29 @@
         "type": "chat"
       },
       {
+        "id": "global.amazon.ergo-1.0",
+        "name": "Ergo 1.0 (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 1,
+          "output": 3,
+          "cacheRead": 0.03,
+          "cacheWrite": 1.25
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "type": "chat"
+      },
+      {
         "id": "global.amazon.nova-2-lite-v1:0",
         "name": "Nova 2 Lite (Global)",
         "api": "bedrock-converse-stream",
@@ -6669,7 +6877,7 @@
           "input": 0.3,
           "output": 2.5,
           "cacheRead": 0.075,
-          "cacheWrite": 0.3
+          "cacheWrite": 0
         },
         "contextWindow": 1000000,
         "maxTokens": 65535,
@@ -6709,9 +6917,9 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -6749,9 +6957,49 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "global.anthropic.claude-fable-5-2",
+        "name": "Claude Fable 5.2 (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.2,
+          "cacheWrite": 10
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -7063,40 +7311,9 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "global.anthropic.claude-sonnet-4-20250514-v1:0",
-        "name": "Claude Sonnet 4 (Global)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -7246,7 +7463,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -7281,7 +7499,53 @@
         "contextWindow": 1048576,
         "maxTokens": 128000,
         "compat": {
-          "supportsStrictMode": true
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "global.moonshotai.kimi-k3.1",
+        "name": "Kimi K3.1 Pro Highspeed (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 4,
+          "output": 20,
+          "cacheRead": 0.2,
+          "cacheWrite": 5
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "thinkingLevelMap": {
+          "off": "none",
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "compat": {
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
         },
         "inputLimits": {
           "images": {
@@ -7355,17 +7619,17 @@
           "image"
         ],
         "cost": {
-          "input": 4,
-          "output": 20,
-          "cacheRead": 0.4,
-          "cacheWrite": 5,
+          "input": 5,
+          "output": 30,
+          "cacheRead": 0.5,
+          "cacheWrite": 6.25,
           "tiers": [
             {
               "inputTokensAbove": 272000,
-              "input": 8,
-              "output": 30,
-              "cacheRead": 0.8,
-              "cacheWrite": 10
+              "input": 10,
+              "output": 45,
+              "cacheRead": 1,
+              "cacheWrite": 12.5
             }
           ]
         },
@@ -7673,6 +7937,100 @@
         "type": "chat"
       },
       {
+        "id": "global.openai.gpt-6.2-astra",
+        "name": "GPT-6.2 Astra (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.4,
+          "cacheWrite": 10,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 16,
+              "output": 60,
+              "cacheRead": 0.8,
+              "cacheWrite": 20
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "global.openai.gpt-6.2-sol",
+        "name": "GPT-6.2 Sol (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2,
+          "output": 10,
+          "cacheRead": 0.1,
+          "cacheWrite": 2.5,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 4,
+              "output": 15,
+              "cacheRead": 0.2,
+              "cacheWrite": 5
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "global.xai.grok-4.6",
         "name": "Grok 4.6 (Global)",
         "api": "bedrock-converse-stream",
@@ -7721,8 +8079,8 @@
           "cacheRead": 0.5,
           "cacheWrite": 0
         },
-        "contextWindow": 500000,
-        "maxTokens": 500000,
+        "contextWindow": 524288,
+        "maxTokens": 524288,
         "compat": {
           "supportsStrictMode": true
         },
@@ -7757,8 +8115,52 @@
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
         "compat": {
           "supportsStrictMode": true
+        },
+        "type": "chat"
+      },
+      {
+        "id": "global.zai.glm-5.4",
+        "name": "GLM-5.4 (Global)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.4,
+          "output": 4.4,
+          "cacheRead": 0.26,
+          "cacheWrite": 1.75
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
         },
         "type": "chat"
       },
@@ -7957,6 +8359,87 @@
         "thinkingLevelMap": {
           "xhigh": "xhigh",
           "max": "max"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "in.moonshotai.kimi-k3",
+        "name": "Kimi K3 (India)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 3.3,
+          "output": 16.5,
+          "cacheRead": 0.33,
+          "cacheWrite": 4.125
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "in.moonshotai.kimi-k3.1",
+        "name": "Kimi K3.1 Pro Highspeed (India)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 4.4,
+          "output": 22,
+          "cacheRead": 0.22,
+          "cacheWrite": 5.5
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "thinkingLevelMap": {
+          "off": "none",
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "compat": {
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
         },
         "inputLimits": {
           "images": {
@@ -8259,45 +8742,6 @@
         "type": "chat"
       },
       {
-        "id": "jp.anthropic.claude-opus-5",
-        "name": "Claude Opus 5 (JP)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 5.5,
-          "output": 27.5,
-          "cacheRead": 0.55,
-          "cacheWrite": 6.875
-        },
-        "contextWindow": 1000000,
-        "maxTokens": 128000,
-        "compat": {
-          "supportsStrictMode": true
-        },
-        "thinkingLevelMap": {
-          "xhigh": "xhigh",
-          "max": "max"
-        },
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
         "id": "jp.anthropic.claude-opus-5-5",
         "name": "Claude Opus 5.5 (JP)",
         "api": "bedrock-converse-stream",
@@ -8321,7 +8765,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -8410,8 +8855,8 @@
         "type": "chat"
       },
       {
-        "id": "jp.anthropic.claude-sonnet-5",
-        "name": "Claude Sonnet 5 (JP)",
+        "id": "jp.anthropic.claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5 (JP)",
         "api": "bedrock-converse-stream",
         "provider": "amazon-bedrock",
         "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
@@ -8423,7 +8868,7 @@
         "cost": {
           "input": 2.2,
           "output": 11,
-          "cacheRead": 0.22,
+          "cacheRead": 0.11,
           "cacheWrite": 2.75
         },
         "contextWindow": 1000000,
@@ -8433,7 +8878,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -9094,9 +9540,18 @@
           "input": 2.75,
           "output": 16.5,
           "cacheRead": 0.275,
-          "cacheWrite": 0
+          "cacheWrite": 0,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 5.5,
+              "output": 24.75,
+              "cacheRead": 0.55,
+              "cacheWrite": 0
+            }
+          ]
         },
-        "contextWindow": 1000000,
+        "contextWindow": 1050000,
         "maxTokens": 128000,
         "compat": {
           "supportsStrictMode": true
@@ -9132,9 +9587,18 @@
           "input": 5.5,
           "output": 33,
           "cacheRead": 0.55,
-          "cacheWrite": 0
+          "cacheWrite": 0,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 11,
+              "output": 49.5,
+              "cacheRead": 1.1,
+              "cacheWrite": 0
+            }
+          ]
         },
-        "contextWindow": 1000000,
+        "contextWindow": 1050000,
         "maxTokens": 128000,
         "compat": {
           "supportsStrictMode": true
@@ -9214,17 +9678,17 @@
           "image"
         ],
         "cost": {
-          "input": 4.4,
-          "output": 22,
-          "cacheRead": 0.44,
-          "cacheWrite": 5.5,
+          "input": 5.5,
+          "output": 33,
+          "cacheRead": 0.55,
+          "cacheWrite": 6.875,
           "tiers": [
             {
               "inputTokensAbove": 272000,
-              "input": 8.8,
-              "output": 33,
-              "cacheRead": 0.88,
-              "cacheWrite": 11
+              "input": 11,
+              "output": 49.5,
+              "cacheRead": 1.1,
+              "cacheWrite": 13.75
             }
           ]
         },
@@ -9507,6 +9971,100 @@
               "output": 8.25,
               "cacheRead": 0.11,
               "cacheWrite": 2.75
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "openai.gpt-6.2-astra",
+        "name": "GPT-6.2 Astra",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8.8,
+          "output": 44,
+          "cacheRead": 0.44,
+          "cacheWrite": 11,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 17.6,
+              "output": 66,
+              "cacheRead": 0.88,
+              "cacheWrite": 22
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "openai.gpt-6.2-sol",
+        "name": "GPT-6.2 Sol",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2.2,
+          "output": 11,
+          "cacheRead": 0.11,
+          "cacheWrite": 2.75,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 4.4,
+              "output": 16.5,
+              "cacheRead": 0.22,
+              "cacheWrite": 5.5
             }
           ]
         },
@@ -9889,6 +10447,29 @@
         "type": "chat"
       },
       {
+        "id": "us.amazon.ergo-1.0",
+        "name": "Ergo 1.0 (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text"
+        ],
+        "cost": {
+          "input": 1.1,
+          "output": 3.3,
+          "cacheRead": 0.033,
+          "cacheWrite": 1.375
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "type": "chat"
+      },
+      {
         "id": "us.amazon.nova-2-lite-v1:0",
         "name": "Nova 2 Lite (US)",
         "api": "bedrock-converse-stream",
@@ -9903,7 +10484,7 @@
           "input": 0.33,
           "output": 2.75,
           "cacheRead": 0.0825,
-          "cacheWrite": 0.33
+          "cacheWrite": 0
         },
         "contextWindow": 1000000,
         "maxTokens": 65535,
@@ -9935,7 +10516,7 @@
           "input": 0.06,
           "output": 0.24,
           "cacheRead": 0.015,
-          "cacheWrite": 0.06
+          "cacheWrite": 0
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
@@ -9966,42 +10547,10 @@
           "input": 0.035,
           "output": 0.14,
           "cacheRead": 0.00875,
-          "cacheWrite": 0.035
+          "cacheWrite": 0
         },
         "contextWindow": 128000,
         "maxTokens": 10000,
-        "type": "chat"
-      },
-      {
-        "id": "us.amazon.nova-premier-v1:0",
-        "name": "Nova Premier (US)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-        "reasoning": false,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 2.5,
-          "output": 12.5,
-          "cacheRead": 0.625,
-          "cacheWrite": 2.5
-        },
-        "contextWindow": 1000000,
-        "maxTokens": 10000,
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
         "type": "chat"
       },
       {
@@ -10019,7 +10568,7 @@
           "input": 0.8,
           "output": 3.2,
           "cacheRead": 0.2,
-          "cacheWrite": 0.8
+          "cacheWrite": 0
         },
         "contextWindow": 300000,
         "maxTokens": 10000,
@@ -10059,9 +10608,9 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -10099,9 +10648,49 @@
           "supportsStrictMode": true
         },
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.anthropic.claude-fable-5-2",
+        "name": "Claude Fable 5.2 (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8.8,
+          "output": 44,
+          "cacheRead": 0.22,
+          "cacheWrite": 11
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -10445,40 +11034,9 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
-        "inputLimits": {
-          "images": {
-            "maxPerMessage": 20,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "us.anthropic.claude-sonnet-4-20250514-v1:0",
-        "name": "Claude Sonnet 4 (US)",
-        "api": "bedrock-converse-stream",
-        "provider": "amazon-bedrock",
-        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
         "inputLimits": {
           "images": {
             "maxPerMessage": 20,
@@ -10628,7 +11186,8 @@
         },
         "thinkingLevelMap": {
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "inputLimits": {
           "images": {
@@ -10819,7 +11378,147 @@
         "contextWindow": 1048576,
         "maxTokens": 128000,
         "compat": {
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.moonshotai.kimi-k3.1",
+        "name": "Kimi K3.1 Pro Highspeed (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 4.4,
+          "output": 22,
+          "cacheRead": 0.22,
+          "cacheWrite": 5.5
+        },
+        "contextWindow": 1048576,
+        "maxTokens": 1048576,
+        "thinkingLevelMap": {
+          "off": "none",
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "compat": {
+          "supportsStrictMode": true,
+          "supportsReasoningReplay": false
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.openai.gpt-5.4",
+        "name": "GPT-5.4 (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2.75,
+          "output": 16.5,
+          "cacheRead": 0.275,
+          "cacheWrite": 0,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 5.5,
+              "output": 24.75,
+              "cacheRead": 0.55,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
           "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.openai.gpt-5.5",
+        "name": "GPT-5.5 (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 5.5,
+          "output": 33,
+          "cacheRead": 0.55,
+          "cacheWrite": 0,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 11,
+              "output": 49.5,
+              "cacheRead": 1.1,
+              "cacheWrite": 0
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
         },
         "inputLimits": {
           "images": {
@@ -10893,17 +11592,17 @@
           "image"
         ],
         "cost": {
-          "input": 4.4,
-          "output": 22,
-          "cacheRead": 0.44,
-          "cacheWrite": 5.5,
+          "input": 5.5,
+          "output": 33,
+          "cacheRead": 0.55,
+          "cacheWrite": 6.875,
           "tiers": [
             {
               "inputTokensAbove": 272000,
-              "input": 8.8,
-              "output": 33,
-              "cacheRead": 0.88,
-              "cacheWrite": 11
+              "input": 11,
+              "output": 49.5,
+              "cacheRead": 1.1,
+              "cacheWrite": 13.75
             }
           ]
         },
@@ -11211,6 +11910,100 @@
         "type": "chat"
       },
       {
+        "id": "us.openai.gpt-6.2-astra",
+        "name": "GPT-6.2 Astra (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8.8,
+          "output": 44,
+          "cacheRead": 0.44,
+          "cacheWrite": 11,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 17.6,
+              "output": 66,
+              "cacheRead": 0.88,
+              "cacheWrite": 22
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.openai.gpt-6.2-sol",
+        "name": "GPT-6.2 Sol (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 2.2,
+          "output": 11,
+          "cacheRead": 0.11,
+          "cacheWrite": 2.75,
+          "tiers": [
+            {
+              "inputTokensAbove": 272000,
+              "input": 4.4,
+              "output": 16.5,
+              "cacheRead": 0.22,
+              "cacheWrite": 5.5
+            }
+          ]
+        },
+        "contextWindow": 1050000,
+        "maxTokens": 128000,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "thinkingLevelMap": {
+          "xhigh": "xhigh"
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
         "id": "us.writer.palmyra-x4-v1:0",
         "name": "Palmyra X4 (US)",
         "api": "bedrock-converse-stream",
@@ -11299,8 +12092,8 @@
           "cacheRead": 0.55,
           "cacheWrite": 0
         },
-        "contextWindow": 500000,
-        "maxTokens": 500000,
+        "contextWindow": 524288,
+        "maxTokens": 524288,
         "compat": {
           "supportsStrictMode": true
         },
@@ -11335,8 +12128,52 @@
         },
         "contextWindow": 1000000,
         "maxTokens": 128000,
+        "thinkingLevelMap": {
+          "off": null,
+          "minimal": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
         "compat": {
           "supportsStrictMode": true
+        },
+        "type": "chat"
+      },
+      {
+        "id": "us.zai.glm-5.4",
+        "name": "GLM-5.4 (US)",
+        "api": "bedrock-converse-stream",
+        "provider": "amazon-bedrock",
+        "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 1.54,
+          "output": 4.84,
+          "cacheRead": 0.286,
+          "cacheWrite": 1.925
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "compat": {
+          "supportsStrictMode": true
+        },
+        "inputLimits": {
+          "images": {
+            "maxPerMessage": 20,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
         },
         "type": "chat"
       },
@@ -11520,9 +12357,9 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1793279522000,
-    "etag": "W/\"aac28dbd23048802606b6b927d00d0dd\"",
-    "checkedAt": 1793374680602
+    "lastModified": 1796824313000,
+    "etag": "W/\"d1d3493520d8b286da433455604f9dc1\"",
+    "checkedAt": 1796995801623
   },
   "anthropic": {
     "models": [
@@ -11546,9 +12383,9 @@
         "contextWindow": 1000000,
         "maxTokens": 128000,
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "compat": {
           "forceAdaptiveThinking": true,
@@ -11616,9 +12453,9 @@
         "contextWindow": 1000000,
         "maxTokens": 128000,
         "thinkingLevelMap": {
-          "off": null,
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "compat": {
           "forceAdaptiveThinking": true,
@@ -11626,6 +12463,67 @@
           "supportsMidConvoSystemMessages": true,
           "supportsMidConvoToolChanges": true,
           "supportsStrictTools": true
+        },
+        "promptCache": {
+          "short": 300,
+          "long": 3600
+        },
+        "inputLimits": {
+          "maxRequestBytes": 33554432,
+          "images": {
+            "maxPerRequest": 600,
+            "resize": {
+              "maxWidth": 2000,
+              "maxHeight": 2000,
+              "maxBytes": 4718592,
+              "jpegQuality": 80
+            }
+          }
+        },
+        "type": "chat"
+      },
+      {
+        "id": "claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "api": "anthropic-messages",
+        "provider": "anthropic",
+        "baseUrl": "https://api.anthropic.com",
+        "reasoning": true,
+        "input": [
+          "text",
+          "image"
+        ],
+        "cost": {
+          "input": 8,
+          "output": 40,
+          "cacheRead": 0.2,
+          "cacheWrite": 10
+        },
+        "contextWindow": 1000000,
+        "maxTokens": 128000,
+        "thinkingLevelMap": {
+          "xhigh": "xhigh",
+          "max": "max",
+          "off": null
+        },
+        "compat": {
+          "forceAdaptiveThinking": true,
+          "supportsMidConvoEffort": true,
+          "supportsMidConvoSystemMessages": true,
+          "supportsMidConvoToolChanges": true,
+          "supportsStrictTools": true,
+          "allowedFallbackModels": [
+            {
+              "provider": "anthropic",
+              "model": "claude-opus-5",
+              "cost": {
+                "input": 5,
+                "output": 25,
+                "cacheRead": 0.5,
+                "cacheWrite": 6.25
+              }
+            }
+          ]
         },
         "promptCache": {
           "short": 300,
@@ -12074,13 +12972,13 @@
         "contextWindow": 1000000,
         "maxTokens": 128000,
         "thinkingLevelMap": {
-          "off": null,
           "minimal": null,
           "low": "low",
           "medium": "medium",
           "high": "high",
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "compat": {
           "forceAdaptiveThinking": true,
@@ -12098,86 +12996,6 @@
           "maxRequestBytes": 33554432,
           "images": {
             "maxPerRequest": 600,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "claude-sonnet-4-5",
-        "name": "Claude Sonnet 4.5 (latest)",
-        "api": "anthropic-messages",
-        "provider": "anthropic",
-        "baseUrl": "https://api.anthropic.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
-        "compat": {
-          "supportsStrictTools": true
-        },
-        "promptCache": {
-          "short": 300,
-          "long": 3600
-        },
-        "inputLimits": {
-          "maxRequestBytes": 33554432,
-          "images": {
-            "maxPerRequest": 100,
-            "resize": {
-              "maxWidth": 2000,
-              "maxHeight": 2000,
-              "maxBytes": 4718592,
-              "jpegQuality": 80
-            }
-          }
-        },
-        "type": "chat"
-      },
-      {
-        "id": "claude-sonnet-4-5-20250929",
-        "name": "Claude Sonnet 4.5",
-        "api": "anthropic-messages",
-        "provider": "anthropic",
-        "baseUrl": "https://api.anthropic.com",
-        "reasoning": true,
-        "input": [
-          "text",
-          "image"
-        ],
-        "cost": {
-          "input": 3,
-          "output": 15,
-          "cacheRead": 0.3,
-          "cacheWrite": 3.75
-        },
-        "contextWindow": 200000,
-        "maxTokens": 64000,
-        "compat": {
-          "supportsStrictTools": true
-        },
-        "promptCache": {
-          "short": 300,
-          "long": 3600
-        },
-        "inputLimits": {
-          "maxRequestBytes": 33554432,
-          "images": {
-            "maxPerRequest": 100,
             "resize": {
               "maxWidth": 2000,
               "maxHeight": 2000,
@@ -12257,6 +13075,7 @@
         },
         "compat": {
           "forceAdaptiveThinking": true,
+          "supportsTemperature": false,
           "supportsStrictTools": true
         },
         "promptCache": {
@@ -12297,13 +13116,13 @@
         "contextWindow": 1000000,
         "maxTokens": 128000,
         "thinkingLevelMap": {
-          "off": null,
           "minimal": null,
           "low": "low",
           "medium": "medium",
           "high": "high",
           "xhigh": "xhigh",
-          "max": "max"
+          "max": "max",
+          "off": null
         },
         "compat": {
           "forceAdaptiveThinking": true,
@@ -12332,9 +13151,9 @@
         "type": "chat"
       }
     ],
-    "lastModified": 1793193819000,
-    "etag": "W/\"9a0cc315a2dab16a67d629ac6835fc3b\"",
-    "checkedAt": 1793478492037
+    "lastModified": 1796130299000,
+    "etag": "W/\"19fe457fa2343584d8c69e4766c8a359\"",
+    "checkedAt": 1797380494123
   },
   "typesafe": {
     "models": [
@@ -12364,6 +13183,6 @@
     ],
     "lastModified": 1792673429000,
     "etag": "W/\"442429959944e1c3cc56a984d9f6051a\"",
-    "checkedAt": 1793478491561
+    "checkedAt": 1797380494130
   }
 }

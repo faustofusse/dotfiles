@@ -1,5 +1,7 @@
 if you need to install programs try to use nix first (be it in a shell, the project's flake, or the nix profile). if you can't then use another method
 if you need a container use apple's containers cli instead of docker when possible. if you need compose use docker
 if you need to commit something use prefixes like 'feat: ', 'fix: ', 'chore: ', ...
-if you need to run a process to test something (for example a server / api) and you are inside rex use the rex skill to run that process in a different pane
-if you need subagents use rex to spin them up and control them. when the task is not that hard offer the user to use a less capable model
+if you need to run a process to test something (for example a server / api) and you are inside rex use the rex skill to run that process in another tab
+if you need subagents use rex to spin them up and control them (as minimized muted floating panes)
+if you need to use a browser for something, open one up using terminal-browser and rex in your tab, in its own full-height column on the right so it is never too small. open it before creating any other pane (terminal-browser open <url> --split right from your own pane). put every other pane below your own pane (rex split -b "$REX_BLOCK" --split=below), never below the browser. if panes already exist, rex move them below your pane first.
+when using terminal-browser, never change the page size or zoom (no `set viewport`, `set device`, or zoom shortcuts): the page always fits the real pane, and a forced viewport makes it zoom in, which Chromium then remembers for that site. to check a wider layout, make the browser pane bigger (`--size` when opening it, or resize it with rex), or check the layout with `eval` (e.g. getBoundingClientRect). if a page looks zoomed (devicePixelRatio far above 2), send cmd+0 to the browser pane.
