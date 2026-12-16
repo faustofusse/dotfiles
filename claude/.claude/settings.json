@@ -1,11 +1,12 @@
 {
   "env": {
     "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1",
-    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/tool-blocks",
+    "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"
   },
   "includeCoAuthoredBy": false,
   "permissions": {
-    "defaultMode": "bypassPermissions",
     "deny": [
       "Agent",
       "AskUserQuestion",
@@ -38,7 +39,8 @@
       "ArtifactComments",
       "ArtifactData",
       "ArtifactCheck"
-    ]
+    ],
+    "defaultMode": "bypassPermissions"
   },
   "hooks": {
     "SessionStart": [
@@ -72,5 +74,6 @@
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "dark",
-  "switchModelsOnFlag": false
+  "switchModelsOnFlag": false,
+  "model": "claude-fable-5-2[1m]"
 }
