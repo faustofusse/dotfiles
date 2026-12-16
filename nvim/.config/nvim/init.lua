@@ -1,3 +1,6 @@
+-- plenary/telescope still call vim.F.if_nil (deprecated in 0.14); alias it to vim.nonnil
+if vim.nonnil then vim.F.if_nil = vim.nonnil end
+
 require("vim._core.ui2").enable()
 
 local servers = { "gopls", "zls", "dartls", "ts_ls", "vue_ls", "svelte", "sqls", "tailwindcss", "kotlin_lsp", "denols", "pyright", "clangd" }
