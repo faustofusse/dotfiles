@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "/Users/fausto/.local/share/terminal-browser/app/bin/terminal-browser" "$@"
