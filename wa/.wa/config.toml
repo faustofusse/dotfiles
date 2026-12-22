@@ -1,0 +1,19 @@
+# wa allowlist. Only chats listed here are stored or visible to agents.
+# Everything else is dropped on arrival and never written to disk.
+# Changes are picked up automatically by the daemon.
+
+# Set to true to disable sending entirely.
+read_only = true
+
+[[chat]]
+name  = "meucci"     # handle agents use: wa read family
+description = "chat de meucci, con facu (facundo) de meucci"
+group = "GM - DEX 📲🚘"         # group by exact subject (or use jid = "...@g.us")
+send  = false               # allow agents to send here (default false)
+
+# [[chat]]
+# name  = "alice"
+# phone = "+34 600 111 222"   # direct chat by phone number
+# send  = true
+
+# Find JIDs / group names with: wa admin discover

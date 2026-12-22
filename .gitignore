@@ -20,3 +20,7 @@ claude/.claude/mods/*/tsconfig.json
 # local-only files
 bin/.local/bin/claude
 opencode/.config/opencode/service.json
+
+# wa (WhatsApp CLI): only the allowlist is tracked; session keys/messages must never be committed
+wa/.wa/*
+!wa/.wa/config.toml

@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+# claude-profile: move Claude Code sessions between config profiles and resume them.
+#
+# A profile is a config dir: "default" is ~/.claude, any other NAME is ~/.claude-NAME.
+# Sessions are filed per working directory, so run this from the session's folder.
+#
+#   claude-profile                      list profiles and the recent sessions here
+#   claude-profile ls                   same
+#   claude-profile NAME [ID] [-n]       copy session ID (default: the latest one here, in the
+#                                       current profile) into NAME and resume it there.
+#                                       -n: copy only, don't start claude
+#   claude-profile NAME -- ARGS...      just run claude with profile NAME (e.g. a new session)
+#
+# The session is copied, not moved: the original stays in its profile, so the two
+# copies diverge from here on. Quit the old claude first so it doesn't keep writing.
+set -euo pipefail
+
+die() { printf 'claude-profile: %s\n' "$*" >&2; exit 1; }
+
+profile_dir() {
+  case $1 in
+    default|personal|main) echo "$HOME/.claude" ;;
+    *) echo "$HOME/.claude-$1" ;;
+  esac
+}
+profile_name() {
+  case $1 in
+    "$HOME/.claude") echo default ;;
+    "$HOME"/.claude-*) echo "${1#"$HOME"/.claude-}" ;;
+    *) echo "$1" ;;
+  esac
+}
+current_dir() { echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"; }
+all_profiles() {
+  for d in "$HOME/.claude" "$HOME"/.claude-*; do
+    [[ -d $d/projects || -f $d/settings.json ]] && echo "$d"
+  done
+}
+# Claude files sessions under the cwd with every non-alphanumeric char turned into "-"
+project_key() { printf '%s' "$PWD" | sed 's/[^a-zA-Z0-9]/-/g'; }
+
+first_prompt() {
+  jq -rs '[.[] | select(.type=="user" and (.isMeta|not)) | .message.content
+           | if type=="string" then . else (map(select(.type=="text").text) | join(" ")) end
+           | select(test("^<|^Caveat:")|not)][0] // ""' "$1" 2>/dev/null \
+    | tr '\n' ' ' | cut -c1-70
+}
+
+list() {
+  local key cur; key=$(project_key); cur=$(current_dir)
+  echo "Profiles (current: $(profile_name "$cur")):"
+  while read -r d; do
+    printf '  %s %-10s %s\n' "$([[ $d == "$cur" ]] && echo '*' || echo ' ')" "$(profile_name "$d")" "$d"
+  done < <(all_profiles)
+  echo
+  echo "Recent sessions in $PWD:"
+  local found=
+  while read -r d; do
+    local pdir=$d/projects/$key
+    [[ -d $pdir ]] || continue
+    while read -r f; do
+      [[ -n $f ]] || continue
+      found=1
+      printf '  %-10s %s  %s  %s\n' "$(profile_name "$d")" \
+        "$(date -r "$f" '+%m-%d %H:%M')" "$(basename "$f" .jsonl)" "$(first_prompt "$f")"
+    done < <(ls -t "$pdir"/*.jsonl 2>/dev/null | head -5)
+  done < <(all_profiles)
+  [[ -n $found ]] || echo "  (none)"
+}
+
+run_claude() { # DIR ARGS...
+  local dir=$1; shift
+  if [[ $dir == "$HOME/.claude" ]]; then
+    exec env -u CLAUDE_CONFIG_DIR -u _CLAUDE_CONFIG_BY_DIR claude "$@"
+  else
+    exec env CLAUDE_CONFIG_DIR="$dir" -u _CLAUDE_CONFIG_BY_DIR claude "$@"
+  fi
+}
+
+[[ $# -eq 0 || $1 == ls || $1 == list ]] && { list; exit 0; }
+[[ $1 == -h || $1 == --help ]] && { sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0; }
+
+target=$(profile_dir "$1"); shift
+[[ -d $target ]] || die "no profile at $target (log in there first: CLAUDE_CONFIG_DIR=$target claude)"
+
+if [[ ${1:-} == -- ]]; then shift; run_claude "$target" "$@"; fi
+
+id= copy_only=
+for a in "$@"; do
+  case $a in
+    -n|--no-resume) copy_only=1 ;;
+    -*) die "unknown option $a" ;;
+    *) id=$a ;;
+  esac
+done
+
+key=$(project_key)
+if [[ -n $id ]]; then
+  # find the session in any profile, newest copy wins
+  src= newest=0
+  while read -r d; do
+    f=$d/projects/$key/$id.jsonl
+    [[ -f $f ]] || continue
+    m=$(stat -f %m "$f")
+    (( m > newest )) && { newest=$m; src=$d; }
+  done < <(all_profiles)
+  [[ -n $src ]] || die "session $id not found for $PWD in any profile"
+else
+  src=$(current_dir)
+  f=$(ls -t "$src/projects/$key"/*.jsonl 2>/dev/null | head -1 || true)
+  [[ -n $f ]] || die "no sessions for $PWD in profile $(profile_name "$src")"
+  id=$(basename "$f" .jsonl)
+fi
+
+if [[ $src == "$target" ]]; then
+  echo "Session $id is already in $(profile_name "$target")."
+else
+  mkdir -p "$target/projects/$key"
+  cp -p "$src/projects/$key/$id.jsonl" "$target/projects/$key/"
+  # subagent transcripts, rewind snapshots, tasks, session env
+  for rel in "projects/$key/$id" "file-history/$id" "tasks/$id" "session-env/$id"; do
+    [[ -e $src/$rel ]] || continue
+    mkdir -p "$(dirname "$target/$rel")"
+    rm -rf "${target:?}/$rel"
+    cp -Rp "$src/$rel" "$target/$rel"
+  done
+  echo "Copied $id: $(profile_name "$src") -> $(profile_name "$target")"
+fi
+
+[[ -n $copy_only ]] && exit 0
+run_claude "$target" --resume "$id"
